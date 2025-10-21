@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- xmlns:th - объявление пространства имен Thymeleaf -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Management</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .form-container { margin: 20px 0; padding: 20px; border: 1px solid #ddd; }
+        .form-group { margin-bottom: 10px; }
+        label { display: inline-block; width: 150px; }
+        input { padding: 5px; width: 200px; }
+        button { padding: 8px 15px; margin: 5px; border: none; cursor: pointer; }
+        .add-btn { background-color: #4CAF50; color: white; }
+        .edit-btn { background-color: #008CBA; color: white; }
+        .delete-btn { background-color: #f44336; color: white; }
+    </style>
+</head>
+<body>
+<h1>User Management System</h1>
+
+<!-- Форма добавления пользователя -->
+<div class="form-container">
+    <h2>Add New User</h2>
+    <!-- th:action - генерирует URL для отправки формы -->
+    <form th:action="@{/addUser}" method="post">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="lastname">Lastname:</label>
+            <input type="text" id="lastname" name="lastname" required>
+        </div>
+        <div class="form-group">
+            <label for="yearOfRegistration">Year registration:</label>
+            <input type="number" id="yearOfRegistration" name="yearOfRegistration">
+        </div>
+        <button type="submit" class="add-btn">Add User</button>
+    </form>
+</div>
+
+<!-- Таблица пользователей -->
+<h2>User List</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Lastname</th>
+        <th>Year registration</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- th:each - цикл по списку пользователей -->
+    <tr th:each="user : ${users}">
+        <!-- th:text - отображает значение свойства пользователя -->
+        <td th:text="${user.id}">ID</td>
+        <td th:text="${user.name}">Name</td>
+        <td th:text="${user.lastname}">Lastname</td>
+        <td th:text="${user.yearOfRegistration}">Year registration</td>
+        <td>
+            <!-- Форма для редактирования -->
+            <form th:action="@{/editUser}" method="get" style="display: inline;">
+                <!-- Скрытое поле с ID пользователя -->
+                <input type="hidden" name="id" th:value="${user.id}">
+                <button type="submit" class="edit-btn">Edit</button>
+            </form>
+            <!-- Форма для удаления -->
+            <form th:action="@{/deleteUser}" method="post" style="display: inline;">
+                <input type="hidden" name="id" th:value="${user.id}">
+                <button type="submit" class="delete-btn"
+                        onclick="return confirm('Delete this user?')">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- Сообщение если нет пользователей -->
+<div th:if="${users == null or #lists.isEmpty(users)}">
+    <p>No users found. Please add some users.</p>
+</div>
+</body>
+</html>
