@@ -38,7 +38,6 @@ public class HiberConfig {
         return dataSource;
     }
 
-
     @Bean
         public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
         LocalContainerEntityManagerFactoryBean em = new LocalContainerEntityManagerFactoryBean();
